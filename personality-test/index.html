@@ -166,9 +166,9 @@
       <h3>Your full 16-type report (PDF)</h3>
       <p>All 16 types in one file — strengths, best-fit directions, and watch-outs for each type, plus a short guide on how to use your result.</p>
       <div class="row">
-        <a class="btn primary" href="16-type-personality-report.pdf" download>Download the PDF report</a>
+        <a class="btn primary" href="https://suwenyiyang.github.io/personality-pack/">Get the full report — $12</a>
       </div>
-      <p style="margin-top: 10px; font-size: 13px; color: #999;">Included with your purchase.</p>
+      <p style="margin-top: 10px; font-size: 13px; color: #999;">One-time purchase · yours to keep.</p>
     </div>
 
     <div class="row-btns">
@@ -202,12 +202,12 @@
     { text: 'Weekend plans — what sounds better?', a: { t: 'Going out with friends, a party, something social', v: 'E' }, b: { t: 'Staying in alone with a book or a show', v: 'I' } },
     { text: 'When you meet someone new, you usually…', a: { t: 'Say hi first and start chatting right away', v: 'E' }, b: { t: 'Wait for them to come to you, warm up slowly', v: 'I' } },
     { text: 'After a long, tiring day, how do you recharge?', a: { t: 'Talk to someone, get out of the house', v: 'E' }, b: { t: 'Spend some quiet time alone', v: 'I' } },
-    { text: 'What do you usually pay more attention to?', a: { t: 'Concrete things — details, what’s right in front of you, how to actually do it', v: 'S' }, b: { t: 'Future possibilities and new ideas', v: 'N' } },
+    { text: 'What do you usually pay more attention to?', a: { t: 'Concrete things — details, what\u2019s right in front of you, how to actually do it', v: 'S' }, b: { t: 'Future possibilities and new ideas', v: 'N' } },
     { text: 'When you learn something new, you prefer to…', a: { t: 'Go step by step, master the concrete steps first', v: 'S' }, b: { t: 'Get the big picture first, fill in the details later', v: 'N' } },
-    { text: 'When you chat with friends, you more often end up talking about…', a: { t: 'Things happening around us — food, fun, everyday life', v: 'S' }, b: { t: 'Ideas, what-ifs, and “what would happen if…”', v: 'N' } },
+    { text: 'When you chat with friends, you more often end up talking about…', a: { t: 'Things happening around us — food, fun, everyday life', v: 'S' }, b: { t: 'Ideas, what-ifs, and \u201cwhat would happen if\u2026\u201d', v: 'N' } },
     { text: 'A friend comes to you upset. Your first instinct is to…', a: { t: 'Help them figure out the problem and find a fix', v: 'T' }, b: { t: 'Comfort them and sit with how they feel first', v: 'F' } },
     { text: 'When you make a decision, what matters more?', a: { t: 'Logic — whether it makes sense', v: 'T' }, b: { t: 'How people will feel — whether anyone gets hurt', v: 'F' } },
-    { text: 'Which criticism would bother you more?', a: { t: '“You didn’t think that through”', v: 'T' }, b: { t: '“You weren’t considerate enough”', v: 'F' } },
+    { text: 'Which criticism would bother you more?', a: { t: '\u201cYou didn\u2019t think that through\u201d', v: 'T' }, b: { t: '\u201cYou weren\u2019t considerate enough\u201d', v: 'F' } },
     { text: 'When you travel, you usually…', a: { t: 'Plan the itinerary in advance', v: 'J' }, b: { t: 'Set a rough direction and see where the day takes you', v: 'P' } },
     { text: 'Your desk or room is usually…', a: { t: 'Everything in its place, pretty tidy', v: 'J' }, b: { t: 'Messy but organized — you know where everything is', v: 'P' } },
     { text: 'When a deadline is coming up, you usually…', a: { t: 'Already finished it', v: 'J' }, b: { t: 'Power through it right before the deadline', v: 'P' } }
@@ -217,53 +217,54 @@
   var TYPES = {
     INTJ: { nick: 'The Architect', blurb: 'Clear goals, independent thinking — you like to think things through before you act. You usually carry a long-term map in your head, and you walk with a sense of direction.',
       chips: ['Goal-driven', 'Independent thinker', 'Long-term planner'],
-      d: { t: 'You like to think things through before acting, work at your own pace, and rarely get pulled along by the crowd.', s: 'Sharp logic, strong follow-through, and a knack for getting to the heart of things.', f: 'Work that needs deep thinking and planning — product planning, research and analysis, or running your own small project.', n: 'Don’t carry everything alone — other people’s ideas can open new doors. And don’t keep yourself wound so tight; remember to rest.' } },
-    INTP: { nick: 'The Logician', blurb: 'Driven by curiosity and a love of “why.” When something catches your interest, you can dig into it for hours — and your ideas often surprise people.',
+      d: { t: 'You like to think things through before acting, work at your own pace, and rarely get pulled along by the crowd.', s: 'Sharp logic, strong follow-through, and a knack for getting to the heart of things.', f: 'Work that needs deep thinking and planning — product planning, research and analysis, or running your own small project.', n: 'Don\u2019t carry everything alone — other people\u2019s ideas can open new doors. And don\u2019t keep yourself wound so tight; remember to rest.' } },
+    INTP: { nick: 'The Logician', blurb: 'Driven by curiosity and a love of \u201cwhy.\u201d When something catches your interest, you can dig into it for hours — and your ideas often surprise people.',
       chips: ['Curious', 'Flexible thinker', 'Loves to dig deep'],
-      d: { t: 'You like to understand how things really work, you have plenty of ideas, and you don’t just go along with the crowd.', s: 'Fast learner, flexible thinker, able to see a problem from many angles.', f: 'Research, tech, or content creation — anything that rewards thinking things through.', n: 'You have lots of ideas — take them one small step at a time. And don’t forget to eat and sleep on time.' } },
+      d: { t: 'You like to understand how things really work, you have plenty of ideas, and you don\u2019t just go along with the crowd.', s: 'Fast learner, flexible thinker, able to see a problem from many angles.', f: 'Research, tech, or content creation — anything that rewards thinking things through.', n: 'You have lots of ideas — take them one small step at a time. And don\u2019t forget to eat and sleep on time.' } },
     ENTJ: { nick: 'The Commander', blurb: 'Goal-driven and a natural organizer — you like bringing people together and getting things done. Leading the charge comes naturally to you.',
       chips: ['Goal-driven', 'Decisive', 'Strong organizer'],
       d: { t: 'You care about efficiency and results, and when a problem shows up you decide and move.', s: 'Quick decisions, strong coordination skills, and solid under pressure.', f: 'Management, running projects, starting something of your own — anything that needs organizing and momentum.', n: 'Efficiency matters, but so do the people around you — sometimes slowing down gets you further.' } },
     ENTP: { nick: 'The Debater', blurb: 'Your mind moves fast, ideas keep coming, and you love new ideas and a good discussion.',
       chips: ['Idea machine', 'Quick thinker', 'Highly adaptable'],
-      d: { t: 'You’re full of curiosity about new things, and once a topic grabs you, you can talk about it for hours.', s: 'Quick on your feet, a strong speaker, and fast to settle into new situations.', f: 'Creative work, marketing, and anywhere you need to pitch, negotiate, or present.', n: 'Lots of ideas is a strength — pick one or two and see them through, and the results will show.' } },
-    INFJ: { nick: 'The Advocate', blurb: 'You hold clear values, feel deeply for others, and you’re gentle — but once you believe in something, you stick with it for a long time.',
+      d: { t: 'You\u2019re full of curiosity about new things, and once a topic grabs you, you can talk about it for hours.', s: 'Quick on your feet, a strong speaker, and fast to settle into new situations.', f: 'Creative work, marketing, and anywhere you need to pitch, negotiate, or present.', n: 'Lots of ideas is a strength — pick one or two and see them through, and the results will show.' } },
+    INFJ: { nick: 'The Advocate', blurb: 'You hold clear values, feel deeply for others, and you\u2019re gentle — but once you believe in something, you stick with it for a long time.',
       chips: ['Highly empathetic', 'Principled', 'Reads people well'],
-      d: { t: 'You care a lot about whether things are meaningful, and you understand how other people feel.', s: 'Strong insight, real patience, and principles you actually live by.', f: 'Teaching, writing, content creation — work with people where meaning matters.', n: 'Don’t carry everyone else’s feelings on your own shoulders. Rest when you’re tired — you need care too.' } },
+      d: { t: 'You care a lot about whether things are meaningful, and you understand how other people feel.', s: 'Strong insight, real patience, and principles you actually live by.', f: 'Teaching, writing, content creation — work with people where meaning matters.', n: 'Don\u2019t carry everyone else\u2019s feelings on your own shoulders. Rest when you\u2019re tired — you need care too.' } },
     INFP: { nick: 'The Mediator', blurb: 'You follow your inner feelings, value honesty and meaning, and carry a romantic world inside your head.',
       chips: ['Genuine', 'Deeply empathetic', 'Creative'],
-      d: { t: 'You make choices by following what feels right inside, and you like things that are real, not put on.', s: 'Deep empathy, real creativity, and honesty with people.', f: 'Writing, art, content creation, or work that helps people.', n: 'Ideals are beautiful — bring them down to earth one small step at a time, and don’t let one “no” make you doubt yourself.' } },
-    ENFJ: { nick: 'The Protagonist', blurb: 'You’re good at understanding and encouraging others, and you love helping the people around you grow. Wherever you are, the atmosphere gets better.',
+      d: { t: 'You make choices by following what feels right inside, and you like things that are real, not put on.', s: 'Deep empathy, real creativity, and honesty with people.', f: 'Writing, art, content creation, or work that helps people.', n: 'Ideals are beautiful — bring them down to earth one small step at a time, and don\u2019t let one \u201cno\u201d make you doubt yourself.' } },
+    ENFJ: { nick: 'The Protagonist', blurb: 'You\u2019re good at understanding and encouraging others, and you love helping the people around you grow. Wherever you are, the atmosphere gets better.',
       chips: ['Great communicator', 'Inspiring', 'Responsible'],
-      d: { t: 'You’re good at seeing things from other people’s point of view, and happy to bring everyone together.', s: 'Strong communication skills, an inspiring presence, and real responsibility.', f: 'Teaching, leading a team, community work, or sharing what you know.', n: 'Before you take care of others, take care of your own energy — don’t run yourself empty.' } },
+      d: { t: 'You\u2019re good at seeing things from other people\u2019s point of view, and happy to bring everyone together.', s: 'Strong communication skills, an inspiring presence, and real responsibility.', f: 'Teaching, leading a team, community work, or sharing what you know.', n: 'Before you take care of others, take care of your own energy — don\u2019t run yourself empty.' } },
     ENFP: { nick: 'The Campaigner', blurb: 'Warm and curious, you love new things and new people. Wherever you go, the fun follows.',
       chips: ['Warm', 'Curious', 'Creative'],
-      d: { t: 'You’re curious about the world, and when an idea pops up you want to try it — your follow-through is usually right there.', s: 'Warm, creative, and quick to settle into new places.', f: 'Social media, event planning, travel, or any new direction you want to try.', n: 'Having many interests is a good thing — just rank what matters most and take it one at a time.' } },
-    ISTJ: { nick: 'The Logistician', blurb: 'Steady, reliable, and organized. When something is handed to you, people don’t need to worry about it.',
+      d: { t: 'You\u2019re curious about the world, and when an idea pops up you want to try it — your follow-through is usually right there.', s: 'Warm, creative, and quick to settle into new places.', f: 'Social media, event planning, travel, or any new direction you want to try.', n: 'Having many interests is a good thing — just rank what matters most and take it one at a time.' } },
+    ISTJ: { nick: 'The Logistician', blurb: 'Steady, reliable, and organized. When something is handed to you, people don\u2019t need to worry about it.',
       chips: ['Steady and reliable', 'Strong executor', 'Detail-oriented'],
-      d: { t: 'You work by the book and by your word — when you say you’ll do it, it’s done.', s: 'Strong execution, an eye for detail, and someone people trust.', f: 'Work that needs patience and structure — finance, operations, engineering, and the like.', n: 'Small changes outside the plan are okay to accept — not everything has to go by the book.' } },
-    ISFJ: { nick: 'The Defender', blurb: 'Thoughtful and kind, you quietly get things done right. You’re the kind of person whose presence makes everyone feel at ease.',
+      d: { t: 'You work by the book and by your word — when you say you\u2019ll do it, it\u2019s done.', s: 'Strong execution, an eye for detail, and someone people trust.', f: 'Work that needs patience and structure — finance, operations, engineering, and the like.', n: 'Small changes outside the plan are okay to accept — not everything has to go by the book.' } },
+    ISFJ: { nick: 'The Defender', blurb: 'Thoughtful and kind, you quietly get things done right. You\u2019re the kind of person whose presence makes everyone feel at ease.',
       chips: ['Thoughtful and kind', 'Patient', 'Responsible'],
-      d: { t: 'You always notice the details others miss, and you take good care of the people around you.', s: 'Patient, detail-oriented, responsible — people feel safe handing things to you.', f: 'Teaching, customer care, logistics and support — work that needs patience and care.', n: 'What you give deserves to be seen. Don’t always hide what you need.' } },
-    ESTJ: { nick: 'The Executive', blurb: 'Organized, clear on goals, and all about efficiency. You’re the steady backbone of any team.',
+      d: { t: 'You always notice the details others miss, and you take good care of the people around you.', s: 'Patient, detail-oriented, responsible — people feel safe handing things to you.', f: 'Teaching, customer care, logistics and support — work that needs patience and care.', n: 'What you give deserves to be seen. Don\u2019t always hide what you need.' } },
+    ESTJ: { nick: 'The Executive', blurb: 'Organized, clear on goals, and all about efficiency. You\u2019re the steady backbone of any team.',
       chips: ['Efficient', 'Organized', 'Does what they say'],
-      d: { t: 'You like things laid out clearly and moving forward step by step.', s: 'Strong organizer, fast executor, true to your word.', f: 'Management, operations, starting a business — anything that needs coordination.', n: 'Outside the rules, it’s worth hearing different approaches — they sometimes open new paths.' } },
-    ESFJ: { nick: 'The Consul', blurb: 'You care about the people around you and love bringing everyone together. You’re a natural at creating a good atmosphere.',
+      d: { t: 'You like things laid out clearly and moving forward step by step.', s: 'Strong organizer, fast executor, true to your word.', f: 'Management, operations, starting a business — anything that needs coordination.', n: 'Outside the rules, it\u2019s worth hearing different approaches — they sometimes open new paths.' } },
+    ESFJ: { nick: 'The Consul', blurb: 'You care about the people around you and love bringing everyone together. You\u2019re a natural at creating a good atmosphere.',
       chips: ['Warm and thoughtful', 'Great mediator', 'Loyal'],
-      d: { t: 'You care about how the people around you feel, and you like it when everyone looks out for each other.', s: 'Thoughtful, warm, and good at bringing different people together.', f: 'Community work, teaching, service industries, organizing events.', n: 'Don’t take other people’s opinions too much to heart — you’re already doing great.' } },
+      d: { t: 'You care about how the people around you feel, and you like it when everyone looks out for each other.', s: 'Thoughtful, warm, and good at bringing different people together.', f: 'Community work, teaching, service industries, organizing events.', n: 'Don\u2019t take other people\u2019s opinions too much to heart — you\u2019re already doing great.' } },
     ISTP: { nick: 'The Virtuoso', blurb: 'You like to tinker and figure things out hands-on. Quiet, but a reliable problem-solver.',
       chips: ['Hands-on', 'Calm under pressure', 'Quick reactions'],
-      d: { t: 'You trust what you’ve tried with your own hands, and when a problem shows up you like to take it apart yourself first.', s: 'Skilled with your hands, calm, and fast when it counts.', f: 'Tech, sports, hands-on crafts — anything you can actually do and build.', n: 'Share your thinking with the people around you more — teamwork gets smoother.' } },
+      d: { t: 'You trust what you\u2019ve tried with your own hands, and when a problem shows up you like to take it apart yourself first.', s: 'Skilled with your hands, calm, and fast when it counts.', f: 'Tech, sports, hands-on crafts — anything you can actually do and build.', n: 'Share your thinking with the people around you more — teamwork gets smoother.' } },
     ISFP: { nick: 'The Adventurer', blurb: 'Easygoing and feeling-led, you love beauty and a comfortable pace of life. You live honestly, and freely.',
       chips: ['Great taste', 'Genuine', 'Free-spirited'],
       d: { t: 'You follow your feelings, love beautiful things, and enjoy the rhythm of the moment.', s: 'Good taste, genuine with people, and quick to find your footing anywhere.', f: 'Design, photography, crafts, freelance work — anything where your eye for beauty shines.', n: 'Things you love are worth real commitment — and when you catch yourself putting them off, start with one small step.' } },
-    ESTP: { nick: 'The Entrepreneur', blurb: 'Action-oriented — you like to move first and adjust as you go, and you enjoy the thrill of the moment. You’re a natural doer.',
+    ESTP: { nick: 'The Entrepreneur', blurb: 'Action-oriented — you like to move first and adjust as you go, and you enjoy the thrill of the moment. You\u2019re a natural doer.',
       chips: ['Action-oriented', 'Quick reactions', 'Great with people'],
-      d: { t: 'You don’t like daydreaming — when you think of something, you do it, and adjust along the way.', s: 'Fast reactions, bold but careful, and great at winning people over.', f: 'Sales, starting a business, running events, sports — anything fast-moving and social.', n: 'Before you charge in, take a quick look at the risks and keep a way back — you’ll go further.' } },
-    ESFP: { nick: 'The Entertainer', blurb: 'Warm and outgoing, you love being around people and you enjoy the spotlight. You’re the source of joy in any crowd.',
+      d: { t: 'You don\u2019t like daydreaming — when you think of something, you do it, and adjust along the way.', s: 'Fast reactions, bold but careful, and great at winning people over.', f: 'Sales, starting a business, running events, sports — anything fast-moving and social.', n: 'Before you charge in, take a quick look at the risks and keep a way back — you\u2019ll go further.' } },
+    ESFP: { nick: 'The Entertainer', blurb: 'Warm and outgoing, you love being around people and you enjoy the spotlight. You\u2019re the source of joy in any crowd.',
       chips: ['Warm and outgoing', 'Infectious energy', 'Optimistic'],
-      d: { t: 'You love the buzz and sharing it, and you can make friends anywhere.', s: 'Infectious energy, optimism, and fast to feel at home anywhere.', f: 'Livestreaming, social media, hosting events, performing — anything with an audience.', n: 'Fun matters — and for the important stuff, it’s worth leaving yourself some prep time.' } }
+      d: { t: 'You love the buzz and sharing it, and you can make friends anywhere.', s: 'Infectious energy, optimism, and fast to feel at home anywhere.', f: 'Livestreaming, social media, hosting events, performing — anything with an audience.', n: 'Fun matters — and for the important stuff, it\u2019s worth leaving yourself some prep time.' } }
   };
+
   var TYPE_CODES = Object.keys(TYPES);
   var DIM_LABELS = [
     { a: 'E', b: 'I', an: 'Extraversion', bn: 'Introversion', desc: 'Where you get your energy: time with people, or time alone' },
@@ -391,7 +392,7 @@
     startView.style.display = 'none';
     quizView.style.display = 'none';
     resultView.style.display = 'block';
-    document.title = 'I’m ' + code + ' · ' + t.nick + ' | 16-Type Personality Assessment';
+    document.title = 'I\u2019m ' + code + ' · ' + t.nick + ' | 16-Type Personality Assessment';
     try {
       history.replaceState(null, '', location.pathname + location.search + '#result=' + code);
     } catch (e) { /* ignore */ }
@@ -401,7 +402,7 @@
     var t = TYPES[code];
     var body = document.getElementById('detailBody');
     body.innerHTML =
-      '<h4>What you’re like</h4><p>' + t.d.t + '</p>' +
+      '<h4>What you\u2019re like</h4><p>' + t.d.t + '</p>' +
       '<h4>Strengths</h4><p>' + t.d.s + '</p>' +
       '<h4>Best fit</h4><p>' + t.d.f + '</p>' +
       '<h4>Watch out for</h4><p>' + t.d.n + '</p>';
