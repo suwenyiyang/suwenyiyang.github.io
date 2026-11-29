@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Which of the 16 types are you? · 16-Type Personality Assessment</title>
+<!--
+  16-Type Personality Assessment — interactive quiz (paid digital product)
+  12 questions, 2 options each, results in 16 personality types.
+  Inspired by the popular 16-type framework.
+  Single self-contained file: CSS/JS all inline, zero external resources.
+  Result page supports #result=XXXX deep links for sharing.
+  For self-reflection and entertainment only. Not a psychological
+  diagnosis, medical advice, or professional assessment.
+-->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #f6f0ff;
+    color: #333;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; }
+  #js-errors { display: none; }
+
+  /* ---------- Start page ---------- */
+  #startView { padding: 44px 22px; text-align: center; }
+  #startView .badge {
+    display: inline-block; padding: 5px 14px; background: #efe9ff; color: #5b21b6;
+    border-radius: 999px; font-size: 14px; font-weight: 700;
+  }
+  #startView h1 { margin-top: 18px; font-size: 32px; line-height: 1.3; }
+  #startView .sub { margin-top: 12px; font-size: 16px; color: #666; line-height: 1.8; }
+  .type-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 26px;
+  }
+  .type-grid span {
+    padding: 10px 0; background: #fff; border: 1.5px solid #e7defc; border-radius: 10px;
+    font-size: 15px; font-weight: 700; color: #5b21b6;
+  }
+  #startBtn, .big-btn {
+    width: 100%; margin-top: 30px; padding: 17px; font-size: 20px; font-weight: 800; color: #fff;
+    background: linear-gradient(135deg, #7c5cff, #ff5e7a); border: none; border-radius: 16px; cursor: pointer;
+  }
+  #startBtn:active, .big-btn:active { transform: scale(.98); }
+  .note { text-align: center; color: #888; font-size: 14px; margin-top: 16px; line-height: 1.6; }
+  .disclaimer { text-align: center; color: #aaa; font-size: 13px; margin-top: 22px; line-height: 1.6; }
+
+  /* ---------- Quiz page ---------- */
+  #quizView { padding: 30px 22px 44px; display: none; }
+  .progress { display: flex; align-items: center; gap: 10px; }
+  .progress .bar { flex: 1; height: 8px; background: #e7defc; border-radius: 999px; overflow: hidden; }
+  .progress .bar i { display: block; height: 100%; background: linear-gradient(90deg, #7c5cff, #ff5e7a); border-radius: 999px; transition: width .3s; }
+  .progress .num { font-size: 15px; font-weight: 700; color: #5b21b6; white-space: nowrap; }
+  #qText { margin-top: 26px; font-size: 23px; font-weight: 800; line-height: 1.5; }
+  .opts { margin-top: 22px; display: flex; flex-direction: column; gap: 14px; }
+  .opt {
+    width: 100%; text-align: left; padding: 18px; font-size: 18px; line-height: 1.5;
+    background: #fff; border: 2px solid #e7defc; border-radius: 16px; color: #333;
+    font-family: inherit; cursor: pointer;
+  }
+  .opt:active { border-color: #7c5cff; background: #efe9ff; transform: scale(.99); }
+  .opt .k {
+    display: inline-block; width: 28px; height: 28px; line-height: 28px; text-align: center;
+    background: #efe9ff; color: #5b21b6; border-radius: 50%; font-size: 15px; font-weight: 800; margin-right: 10px;
+  }
+  .back-link { display: block; margin: 22px auto 0; background: none; border: none; color: #888; font-size: 15px; cursor: pointer; }
+
+  /* ---------- Result page ---------- */
+  #resultView { padding: 30px 22px 44px; display: none; text-align: center; }
+  #resultView .you-are { font-size: 15px; color: #888; }
+  #resCode {
+    margin-top: 8px; font-size: 56px; font-weight: 900; letter-spacing: 6px;
+    background: linear-gradient(135deg, #7c5cff, #ff5e7a);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  #resNick { margin-top: 4px; font-size: 22px; font-weight: 800; }
+  #resBlurb { margin-top: 12px; font-size: 16px; color: #666; line-height: 1.8; text-align: left; }
+  .chips { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .chips span { padding: 6px 14px; background: #efe9ff; color: #5b21b6; border-radius: 999px; font-size: 14px; font-weight: 700; }
+  .dims { margin-top: 22px; text-align: left; }
+  .dim { margin-bottom: 12px; }
+  .dim .lab { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; color: #666; margin-bottom: 5px; }
+  .dim .track { height: 10px; background: #eee9fa; border-radius: 999px; overflow: hidden; }
+  .dim .track i { display: block; height: 100%; background: linear-gradient(90deg, #7c5cff, #ff5e7a); border-radius: 999px; }
+  .dim .desc { font-size: 13px; color: #999; margin-top: 4px; line-height: 1.5; }
+
+  /* Full breakdown (shown directly — no gate) */
+  .detail-card {
+    margin-top: 24px; padding: 20px; background: #fff; border: 2px solid #e7defc;
+    border-radius: 16px; box-shadow: 0 1px 6px rgba(124, 92, 255, .10); text-align: left;
+  }
+  .detail-card h3 { font-size: 18px; line-height: 1.4; }
+  .detail-card h4 { margin-top: 16px; font-size: 16px; color: #5b21b6; }
+  .detail-card h4:first-of-type { margin-top: 14px; }
+  .detail-card p { margin-top: 6px; color: #444; font-size: 15px; line-height: 1.8; }
+
+  /* Full 16-type report card */
+  .pack-card {
+    margin-top: 24px; padding: 18px; background: #fff; border: 2px solid #e7defc;
+    border-radius: 16px; box-shadow: 0 1px 6px rgba(124, 92, 255, .10); text-align: left;
+  }
+  .pack-card h3 { font-size: 18px; line-height: 1.4; }
+  .pack-card p { margin-top: 6px; color: #666; font-size: 15px; line-height: 1.6; }
+  .pack-card .row { display: flex; gap: 10px; margin-top: 14px; }
+  .pack-card .row .btn { flex: 1; min-height: 46px; font-size: 16px; font-weight: 700; border: none; border-radius: 12px; cursor: pointer; text-decoration: none; display: flex; align-items: center; justify-content: center; }
+  .pack-card .row .btn.primary { background: linear-gradient(135deg, #7c5cff, #ff5e7a); color: #fff; }
+  .row-btns { display: flex; gap: 10px; margin-top: 14px; }
+  .row-btns .btn { flex: 1; min-height: 50px; font-size: 16px; font-weight: 700; border: none; border-radius: 12px; cursor: pointer; }
+  .row-btns .btn.primary { background: linear-gradient(135deg, #7c5cff, #ff5e7a); color: #fff; }
+  .row-btns .btn.ghost { background: #efe9ff; color: #5b21b6; }
+  #toast {
+    position: fixed; left: 50%; bottom: 90px; z-index: 70; pointer-events: none;
+    transform: translateX(-50%) translateY(16px); opacity: 0; transition: opacity .3s, transform .3s;
+    background: rgba(0,0,0,.78); color: #fff; padding: 13px 22px; border-radius: 999px;
+    font-size: 16px; white-space: nowrap;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Start page -->
+  <div id="startView">
+    <span class="badge">12 questions · about 1 minute</span>
+    <h1>Which of the 16 types are you?</h1>
+    <p class="sub">Go with your gut — pick the option that feels more like you.<br>Answer all 12 and see which of the 16 personality types fits you best.</p>
+    <div class="type-grid" id="typeGrid"></div>
+    <button id="startBtn" type="button">Start the quiz</button>
+    <p class="note">12 questions. Just go with your first instinct.</p>
+    <p class="disclaimer">Inspired by the popular 16-type framework.<br>For self-reflection and entertainment only. Not a psychological diagnosis, medical advice, or professional assessment.<br>Your result is a starting point, not the whole story — people are more than one label.</p>
+  </div>
+
+  <!-- Quiz page -->
+  <div id="quizView">
+    <div class="progress">
+      <div class="bar"><i id="progFill" style="width: 0%"></i></div>
+      <span class="num" id="progNum">Question 1 / 12</span>
+    </div>
+    <div id="qText"></div>
+    <div class="opts" id="opts"></div>
+    <button class="back-link" id="backBtn" type="button">&larr; Previous question</button>
+  </div>
+
+  <!-- Result page -->
+  <div id="resultView">
+    <p class="you-are">Your personality type is</p>
+    <div id="resCode">ENFP</div>
+    <div id="resNick">The Campaigner</div>
+    <p id="resBlurb"></p>
+    <div class="chips" id="resChips"></div>
+    <div class="dims" id="resDims"></div>
+
+    <!-- Full breakdown: shown directly -->
+    <div class="detail-card" id="detailCard">
+      <h3>Your full breakdown</h3>
+      <div id="detailBody"></div>
+    </div>
+
+    <!-- Full 16-type report (PDF) -->
+    <div class="pack-card" id="packCard">
+      <h3>Your full 16-type report (PDF)</h3>
+      <p>All 16 types in one file — strengths, best-fit directions, and watch-outs for each type, plus a short guide on how to use your result.</p>
+      <div class="row">
+        <a class="btn primary" href="16-type-personality-report.pdf" download>Download the PDF report</a>
+      </div>
+      <p style="margin-top: 10px; font-size: 13px; color: #999;">Included with your purchase.</p>
+    </div>
+
+    <div class="row-btns">
+      <button class="btn ghost" id="copyBtn" type="button">Copy result link</button>
+      <button class="btn primary" id="againBtn" type="button">Retake the quiz</button>
+    </div>
+    <p class="disclaimer">For self-reflection and entertainment only. Not a psychological diagnosis, medical advice, or professional assessment.</p>
+  </div>
+
+</div>
+
+<div id="toast"></div>
+<div id="js-errors"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* QA hook: collects JS errors for headless verification (no effect in production) */
+  window.addEventListener('error', function (e) {
+    var el = document.getElementById('js-errors');
+    if (el) el.textContent += (e.message || 'error') + ' | ';
+  });
+
+  /* ---------------- Questions: 12 total, 3 per dimension, 2 options each ----------------
+     Q1–3: Extraversion / Introversion
+     Q4–6: Sensing / Intuition
+     Q7–9: Thinking / Feeling
+     Q10–12: Judging / Perceiving */
+  var QUESTIONS = [
+    { text: 'Weekend plans — what sounds better?', a: { t: 'Going out with friends, a party, something social', v: 'E' }, b: { t: 'Staying in alone with a book or a show', v: 'I' } },
+    { text: 'When you meet someone new, you usually…', a: { t: 'Say hi first and start chatting right away', v: 'E' }, b: { t: 'Wait for them to come to you, warm up slowly', v: 'I' } },
+    { text: 'After a long, tiring day, how do you recharge?', a: { t: 'Talk to someone, get out of the house', v: 'E' }, b: { t: 'Spend some quiet time alone', v: 'I' } },
+    { text: 'What do you usually pay more attention to?', a: { t: 'Concrete things — details, what’s right in front of you, how to actually do it', v: 'S' }, b: { t: 'Future possibilities and new ideas', v: 'N' } },
+    { text: 'When you learn something new, you prefer to…', a: { t: 'Go step by step, master the concrete steps first', v: 'S' }, b: { t: 'Get the big picture first, fill in the details later', v: 'N' } },
+    { text: 'When you chat with friends, you more often end up talking about…', a: { t: 'Things happening around us — food, fun, everyday life', v: 'S' }, b: { t: 'Ideas, what-ifs, and “what would happen if…”', v: 'N' } },
+    { text: 'A friend comes to you upset. Your first instinct is to…', a: { t: 'Help them figure out the problem and find a fix', v: 'T' }, b: { t: 'Comfort them and sit with how they feel first', v: 'F' } },
+    { text: 'When you make a decision, what matters more?', a: { t: 'Logic — whether it makes sense', v: 'T' }, b: { t: 'How people will feel — whether anyone gets hurt', v: 'F' } },
+    { text: 'Which criticism would bother you more?', a: { t: '“You didn’t think that through”', v: 'T' }, b: { t: '“You weren’t considerate enough”', v: 'F' } },
+    { text: 'When you travel, you usually…', a: { t: 'Plan the itinerary in advance', v: 'J' }, b: { t: 'Set a rough direction and see where the day takes you', v: 'P' } },
+    { text: 'Your desk or room is usually…', a: { t: 'Everything in its place, pretty tidy', v: 'J' }, b: { t: 'Messy but organized — you know where everything is', v: 'P' } },
+    { text: 'When a deadline is coming up, you usually…', a: { t: 'Already finished it', v: 'J' }, b: { t: 'Power through it right before the deadline', v: 'P' } }
+  ];
+
+  /* ---------------- 16 type profiles (for self-reflection and entertainment) ---------------- */
+  var TYPES = {
+    INTJ: { nick: 'The Architect', blurb: 'Clear goals, independent thinking — you like to think things through before you act. You usually carry a long-term map in your head, and you walk with a sense of direction.',
+      chips: ['Goal-driven', 'Independent thinker', 'Long-term planner'],
+      d: { t: 'You like to think things through before acting, work at your own pace, and rarely get pulled along by the crowd.', s: 'Sharp logic, strong follow-through, and a knack for getting to the heart of things.', f: 'Work that needs deep thinking and planning — product planning, research and analysis, or running your own small project.', n: 'Don’t carry everything alone — other people’s ideas can open new doors. And don’t keep yourself wound so tight; remember to rest.' } },
+    INTP: { nick: 'The Logician', blurb: 'Driven by curiosity and a love of “why.” When something catches your interest, you can dig into it for hours — and your ideas often surprise people.',
+      chips: ['Curious', 'Flexible thinker', 'Loves to dig deep'],
+      d: { t: 'You like to understand how things really work, you have plenty of ideas, and you don’t just go along with the crowd.', s: 'Fast learner, flexible thinker, able to see a problem from many angles.', f: 'Research, tech, or content creation — anything that rewards thinking things through.', n: 'You have lots of ideas — take them one small step at a time. And don’t forget to eat and sleep on time.' } },
+    ENTJ: { nick: 'The Commander', blurb: 'Goal-driven and a natural organizer — you like bringing people together and getting things done. Leading the charge comes naturally to you.',
+      chips: ['Goal-driven', 'Decisive', 'Strong organizer'],
+      d: { t: 'You care about efficiency and results, and when a problem shows up you decide and move.', s: 'Quick decisions, strong coordination skills, and solid under pressure.', f: 'Management, running projects, starting something of your own — anything that needs organizing and momentum.', n: 'Efficiency matters, but so do the people around you — sometimes slowing down gets you further.' } },
+    ENTP: { nick: 'The Debater', blurb: 'Your mind moves fast, ideas keep coming, and you love new ideas and a good discussion.',
+      chips: ['Idea machine', 'Quick thinker', 'Highly adaptable'],
+      d: { t: 'You’re full of curiosity about new things, and once a topic grabs you, you can talk about it for hours.', s: 'Quick on your feet, a strong speaker, and fast to settle into new situations.', f: 'Creative work, marketing, and anywhere you need to pitch, negotiate, or present.', n: 'Lots of ideas is a strength — pick one or two and see them through, and the results will show.' } },
+    INFJ: { nick: 'The Advocate', blurb: 'You hold clear values, feel deeply for others, and you’re gentle — but once you believe in something, you stick with it for a long time.',
+      chips: ['Highly empathetic', 'Principled', 'Reads people well'],
+      d: { t: 'You care a lot about whether things are meaningful, and you understand how other people feel.', s: 'Strong insight, real patience, and principles you actually live by.', f: 'Teaching, writing, content creation — work with people where meaning matters.', n: 'Don’t carry everyone else’s feelings on your own shoulders. Rest when you’re tired — you need care too.' } },
+    INFP: { nick: 'The Mediator', blurb: 'You follow your inner feelings, value honesty and meaning, and carry a romantic world inside your head.',
+      chips: ['Genuine', 'Deeply empathetic', 'Creative'],
+      d: { t: 'You make choices by following what feels right inside, and you like things that are real, not put on.', s: 'Deep empathy, real creativity, and honesty with people.', f: 'Writing, art, content creation, or work that helps people.', n: 'Ideals are beautiful — bring them down to earth one small step at a time, and don’t let one “no” make you doubt yourself.' } },
+    ENFJ: { nick: 'The Protagonist', blurb: 'You’re good at understanding and encouraging others, and you love helping the people around you grow. Wherever you are, the atmosphere gets better.',
+      chips: ['Great communicator', 'Inspiring', 'Responsible'],
+      d: { t: 'You’re good at seeing things from other people’s point of view, and happy to bring everyone together.', s: 'Strong communication skills, an inspiring presence, and real responsibility.', f: 'Teaching, leading a team, community work, or sharing what you know.', n: 'Before you take care of others, take care of your own energy — don’t run yourself empty.' } },
+    ENFP: { nick: 'The Campaigner', blurb: 'Warm and curious, you love new things and new people. Wherever you go, the fun follows.',
+      chips: ['Warm', 'Curious', 'Creative'],
+      d: { t: 'You’re curious about the world, and when an idea pops up you want to try it — your follow-through is usually right there.', s: 'Warm, creative, and quick to settle into new places.', f: 'Social media, event planning, travel, or any new direction you want to try.', n: 'Having many interests is a good thing — just rank what matters most and take it one at a time.' } },
+    ISTJ: { nick: 'The Logistician', blurb: 'Steady, reliable, and organized. When something is handed to you, people don’t need to worry about it.',
+      chips: ['Steady and reliable', 'Strong executor', 'Detail-oriented'],
+      d: { t: 'You work by the book and by your word — when you say you’ll do it, it’s done.', s: 'Strong execution, an eye for detail, and someone people trust.', f: 'Work that needs patience and structure — finance, operations, engineering, and the like.', n: 'Small changes outside the plan are okay to accept — not everything has to go by the book.' } },
+    ISFJ: { nick: 'The Defender', blurb: 'Thoughtful and kind, you quietly get things done right. You’re the kind of person whose presence makes everyone feel at ease.',
+      chips: ['Thoughtful and kind', 'Patient', 'Responsible'],
+      d: { t: 'You always notice the details others miss, and you take good care of the people around you.', s: 'Patient, detail-oriented, responsible — people feel safe handing things to you.', f: 'Teaching, customer care, logistics and support — work that needs patience and care.', n: 'What you give deserves to be seen. Don’t always hide what you need.' } },
+    ESTJ: { nick: 'The Executive', blurb: 'Organized, clear on goals, and all about efficiency. You’re the steady backbone of any team.',
+      chips: ['Efficient', 'Organized', 'Does what they say'],
+      d: { t: 'You like things laid out clearly and moving forward step by step.', s: 'Strong organizer, fast executor, true to your word.', f: 'Management, operations, starting a business — anything that needs coordination.', n: 'Outside the rules, it’s worth hearing different approaches — they sometimes open new paths.' } },
+    ESFJ: { nick: 'The Consul', blurb: 'You care about the people around you and love bringing everyone together. You’re a natural at creating a good atmosphere.',
+      chips: ['Warm and thoughtful', 'Great mediator', 'Loyal'],
+      d: { t: 'You care about how the people around you feel, and you like it when everyone looks out for each other.', s: 'Thoughtful, warm, and good at bringing different people together.', f: 'Community work, teaching, service industries, organizing events.', n: 'Don’t take other people’s opinions too much to heart — you’re already doing great.' } },
+    ISTP: { nick: 'The Virtuoso', blurb: 'You like to tinker and figure things out hands-on. Quiet, but a reliable problem-solver.',
+      chips: ['Hands-on', 'Calm under pressure', 'Quick reactions'],
+      d: { t: 'You trust what you’ve tried with your own hands, and when a problem shows up you like to take it apart yourself first.', s: 'Skilled with your hands, calm, and fast when it counts.', f: 'Tech, sports, hands-on crafts — anything you can actually do and build.', n: 'Share your thinking with the people around you more — teamwork gets smoother.' } },
+    ISFP: { nick: 'The Adventurer', blurb: 'Easygoing and feeling-led, you love beauty and a comfortable pace of life. You live honestly, and freely.',
+      chips: ['Great taste', 'Genuine', 'Free-spirited'],
+      d: { t: 'You follow your feelings, love beautiful things, and enjoy the rhythm of the moment.', s: 'Good taste, genuine with people, and quick to find your footing anywhere.', f: 'Design, photography, crafts, freelance work — anything where your eye for beauty shines.', n: 'Things you love are worth real commitment — and when you catch yourself putting them off, start with one small step.' } },
+    ESTP: { nick: 'The Entrepreneur', blurb: 'Action-oriented — you like to move first and adjust as you go, and you enjoy the thrill of the moment. You’re a natural doer.',
+      chips: ['Action-oriented', 'Quick reactions', 'Great with people'],
+      d: { t: 'You don’t like daydreaming — when you think of something, you do it, and adjust along the way.', s: 'Fast reactions, bold but careful, and great at winning people over.', f: 'Sales, starting a business, running events, sports — anything fast-moving and social.', n: 'Before you charge in, take a quick look at the risks and keep a way back — you’ll go further.' } },
+    ESFP: { nick: 'The Entertainer', blurb: 'Warm and outgoing, you love being around people and you enjoy the spotlight. You’re the source of joy in any crowd.',
+      chips: ['Warm and outgoing', 'Infectious energy', 'Optimistic'],
+      d: { t: 'You love the buzz and sharing it, and you can make friends anywhere.', s: 'Infectious energy, optimism, and fast to feel at home anywhere.', f: 'Livestreaming, social media, hosting events, performing — anything with an audience.', n: 'Fun matters — and for the important stuff, it’s worth leaving yourself some prep time.' } }
+  };
+  var TYPE_CODES = Object.keys(TYPES);
+  var DIM_LABELS = [
+    { a: 'E', b: 'I', an: 'Extraversion', bn: 'Introversion', desc: 'Where you get your energy: time with people, or time alone' },
+    { a: 'S', b: 'N', an: 'Sensing', bn: 'Intuition', desc: 'What you focus on: concrete details in front of you, or future possibilities' },
+    { a: 'T', b: 'F', an: 'Thinking', bn: 'Feeling', desc: 'How you decide: what makes the most sense, or how people will feel' },
+    { a: 'J', b: 'P', an: 'Judging', bn: 'Perceiving', desc: 'How you organize life: plan it out, or stay flexible' }
+  ];
+
+  var startView = document.getElementById('startView');
+  var quizView = document.getElementById('quizView');
+  var resultView = document.getElementById('resultView');
+  var toast = document.getElementById('toast');
+  var answers = [];
+  var currentQ = 0;
+
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+  }
+
+  /* Start page: grid of all 16 types */
+  (function () {
+    var grid = document.getElementById('typeGrid');
+    TYPE_CODES.forEach(function (code) {
+      var s = document.createElement('span');
+      s.textContent = code;
+      grid.appendChild(s);
+    });
+  })();
+
+  function showStart() {
+    resultView.style.display = 'none';
+    quizView.style.display = 'none';
+    startView.style.display = 'block';
+    document.title = 'Which of the 16 types are you? · 16-Type Personality Assessment';
+  }
+
+  function showQuiz() {
+    startView.style.display = 'none';
+    resultView.style.display = 'none';
+    quizView.style.display = 'block';
+    renderQ();
+  }
+
+  function renderQ() {
+    var q = QUESTIONS[currentQ];
+    document.getElementById('progFill').style.width = ((currentQ) / QUESTIONS.length * 100) + '%';
+    document.getElementById('progNum').textContent = 'Question ' + (currentQ + 1) + ' / ' + QUESTIONS.length;
+    document.getElementById('qText').textContent = q.text;
+    var opts = document.getElementById('opts');
+    opts.innerHTML = '';
+    [['a', 'A'], ['b', 'B']].forEach(function (pair) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt';
+      btn.textContent = '';
+      var k = document.createElement('span');
+      k.className = 'k';
+      k.textContent = pair[1];
+      btn.appendChild(k);
+      btn.appendChild(document.createTextNode(q[pair[0]].t));
+      btn.addEventListener('click', function () {
+        answers[currentQ] = q[pair[0]].v;
+        if (currentQ < QUESTIONS.length - 1) {
+          currentQ++;
+          renderQ();
+        } else {
+          document.getElementById('progFill').style.width = '100%';
+          showResult(computeType());
+        }
+      });
+      opts.appendChild(btn);
+    });
+    document.getElementById('backBtn').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
+  }
+
+  function computeType() {
+    var dims = [['E', 'I'], ['S', 'N'], ['T', 'F'], ['J', 'P']];
+    var code = '';
+    dims.forEach(function (pair, di) {
+      var countA = 0;
+      for (var i = di * 3; i < di * 3 + 3; i++) {
+        if (answers[i] === pair[0]) countA++;
+      }
+      code += countA >= 2 ? pair[0] : pair[1];
+    });
+    return code;
+  }
+
+  function showResult(code) {
+    var t = TYPES[code] || TYPES.ENFP;
+    document.getElementById('resCode').textContent = code;
+    document.getElementById('resNick').textContent = t.nick;
+    document.getElementById('resBlurb').textContent = t.blurb;
+    var chips = document.getElementById('resChips');
+    chips.innerHTML = '';
+    t.chips.forEach(function (c) {
+      var s = document.createElement('span');
+      s.textContent = c;
+      chips.appendChild(s);
+    });
+    /* Four dimension bars */
+    var dimsEl = document.getElementById('resDims');
+    dimsEl.innerHTML = '';
+    var dims = [['E', 'I'], ['S', 'N'], ['T', 'F'], ['J', 'P']];
+    dims.forEach(function (pair, di) {
+      var countA = 0;
+      for (var i = di * 3; i < di * 3 + 3; i++) {
+        if (answers[i] === pair[0]) countA++;
+      }
+      var lab = DIM_LABELS[di];
+      var win = countA >= 2 ? pair[0] : pair[1];
+      var winName = win === pair[0] ? lab.an : lab.bn;
+      var row = document.createElement('div');
+      row.className = 'dim';
+      row.innerHTML = '<div class="lab"><span>' + lab.an + ' ' + pair[0] + ' · ' + lab.bn + ' ' + pair[1] + '</span><span>Leaning ' + winName + ' (' + Math.max(countA, 3 - countA) + ' / 3)</span></div>' +
+        '<div class="track"><i style="width:' + (Math.max(countA, 3 - countA) / 3 * 100) + '%"></i></div>' +
+        '<div class="desc">' + lab.desc + '</div>';
+      dimsEl.appendChild(row);
+    });
+    /* Full breakdown: shown directly, no gate */
+    renderDetail(code);
+    startView.style.display = 'none';
+    quizView.style.display = 'none';
+    resultView.style.display = 'block';
+    document.title = 'I’m ' + code + ' · ' + t.nick + ' | 16-Type Personality Assessment';
+    try {
+      history.replaceState(null, '', location.pathname + location.search + '#result=' + code);
+    } catch (e) { /* ignore */ }
+  }
+
+  function renderDetail(code) {
+    var t = TYPES[code];
+    var body = document.getElementById('detailBody');
+    body.innerHTML =
+      '<h4>What you’re like</h4><p>' + t.d.t + '</p>' +
+      '<h4>Strengths</h4><p>' + t.d.s + '</p>' +
+      '<h4>Best fit</h4><p>' + t.d.f + '</p>' +
+      '<h4>Watch out for</h4><p>' + t.d.n + '</p>';
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    answers = [];
+    currentQ = 0;
+    showQuiz();
+  });
+  document.getElementById('backBtn').addEventListener('click', function () {
+    if (currentQ > 0) { currentQ--; renderQ(); }
+  });
+  document.getElementById('againBtn').addEventListener('click', function () {
+    answers = [];
+    currentQ = 0;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
+    showQuiz();
+  });
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var url = location.href;
+    function done() { showToast('Result link copied — share it with a friend!'); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch (err) { showToast('Copy failed — please copy the address bar manually'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  /* #result=XXXX deep link (for sharing; fills in default answers so the bars match the type) */
+  function route() {
+    var m = (location.hash || '').match(/#result=([A-Za-z]{4})/);
+    if (m) {
+      var code = m[1].toUpperCase();
+      if (TYPES[code]) {
+        answers = [];
+        [['E', 'I'], ['S', 'N'], ['T', 'F'], ['J', 'P']].forEach(function (pair, di) {
+          var win = code[di];
+          for (var k = 0; k < 3; k++) answers.push(win);
+        });
+        showResult(code);
+        return;
+      }
+    }
+    showStart();
+  }
+
+  /* QA hook: ?qa=auto answers all 12 questions, for headless verification */
+  function qaAuto() {
+    try {
+      if (new URLSearchParams(window.location.search).get('qa') !== 'auto') return;
+    } catch (e) { return; }
+    showQuiz();
+    var step = 0;
+    var timer = setInterval(function () {
+      var btns = document.querySelectorAll('#quizView .opt');
+      if (btns.length && step < QUESTIONS.length) {
+        btns[step % 2].click();
+        step++;
+      } else {
+        clearInterval(timer);
+      }
+    }, 200);
+  }
+
+  route();
+  qaAuto();
+})();
+</script>
+</body>
+</html>
